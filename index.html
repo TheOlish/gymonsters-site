@@ -85,6 +85,30 @@ header a.mini{font-weight:700;font-size:15px;text-decoration:none;color:var(--la
 .msg{min-height:22px;text-align:center;font-size:14px;color:var(--chrome);margin-top:8px}
 @media (prefers-reduced-motion:reduce){.crea.evo img,.flash.on{animation:none}.crea img,.barre i{transition:none}}
 
+.mystere{position:absolute;left:50%;bottom:250px;transform:translateX(-50%);font-family:Dela,sans-serif;font-size:64px;color:var(--lanterne);text-shadow:0 4px 20px #000;opacity:0;pointer-events:none;transition:opacity .3s}
+.dojo.cache .mystere{opacity:1}
+
+/* ---- vidéo ---- */
+.tel{position:relative;width:min(300px,78vw);margin:0 auto;border-radius:38px;padding:10px;background:#0c0720;box-shadow:0 30px 70px -25px #000c,inset 0 0 0 2px #3b2c6e}
+.tel video,.tel img{width:100%;height:auto;border-radius:30px;display:block;aspect-ratio:9/16;object-fit:cover;background:#140c2e}
+.son{position:absolute;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:0;background:#1d1240cc;color:var(--papier);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.son svg{width:22px;height:22px}
+
+/* ---- visite de l'appli ---- */
+.visite{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 22px 12px;margin:0 -22px;scrollbar-width:none;overscroll-behavior-x:contain}
+.visite::-webkit-scrollbar{display:none}
+.ecran{flex:0 0 min(240px,68vw);scroll-snap-align:center;margin:0}
+.ecran .tel{width:100%;padding:7px;border-radius:30px}
+.ecran .tel img{border-radius:24px;aspect-ratio:390/844}
+.ecran figcaption{margin-top:14px}
+.ecran b{display:block;font-size:16px}
+.ecran span{display:block;font-size:14px;color:var(--brume);line-height:1.4}
+.fleches{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.fleches button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff10;color:var(--papier);font:700 20px Rubik,sans-serif;cursor:pointer}
+.fleches button:disabled{opacity:.35;cursor:default}
+@media(max-width:879px){.fleches{display:none}}
+.entete{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+
 /* ---- sections ---- */
 section.bloc{padding:72px 0;border-top:1px solid #ffffff12}
 .duo{display:grid;gap:34px;align-items:center}
@@ -171,6 +195,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
         <button type="button" data-k="panthere" aria-pressed="false">Panthère</button>
       </div>
       <div class="crea" id="crea"><img id="creaImg" src="img/c/loup0.webp" alt="Le Loup, forme 1" width="384" height="384"></div>
+      <div class="mystere" aria-hidden="true">?</div>
       <div class="flash" id="flash"></div>
       <div class="panel">
         <div class="ligne1"><span class="niv" id="niv">Niveau 1</span><span class="forme" id="forme">Forme 1 sur 5</span></div>
@@ -178,6 +203,36 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
         <button type="button" class="btn or" id="seance">Valider une séance</button>
         <p class="msg" id="msg" aria-live="polite"></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="wrap duo">
+    <div class="tel">
+      <video id="vid" src="evolution.mp4" poster="img/evolution-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo : un mois de séances et le loup évolue"></video>
+      <button class="son" id="son" type="button" aria-label="Activer le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sonOnde" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+    </div>
+    <div class="texte">
+      <h2>Un mois de séances, et voilà.</h2>
+      <p>Ta créature suit ta régularité, pas tes muscles. Elle évolue quand tu reviens, semaine après semaine. Les formes suivantes, tu les découvriras en jouant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="wrap">
+    <div class="entete">
+      <h2>À quoi ressemble l’appli</h2>
+      <div class="fleches"><button type="button" id="prev" aria-label="Écran précédent">‹</button><button type="button" id="next" aria-label="Écran suivant">›</button></div>
+    </div>
+    <div class="visite" id="visite" tabindex="0" aria-label="Captures de l’appli, à faire défiler">
+      <figure class="ecran"><div class="tel"><img src="img/app/oeuf.webp" alt="Écran du choix de l’œuf : les trois créatures qui te ressemblent" width="540" height="1169" loading="lazy"></div><figcaption><b>Choisis ton œuf</b><span>Le quiz te propose les trois créatures qui te ressemblent.</span></figcaption></figure>
+      <figure class="ecran"><div class="tel"><img src="img/app/dojo.webp" alt="Écran du dojo avec la créature et la séance du jour" width="540" height="1169" loading="lazy"></div><figcaption><b>Ton dojo</b><span>Ta créature, ta séance du jour et tes quêtes, au même endroit.</span></figcaption></figure>
+      <figure class="ecran"><div class="tel"><img src="img/app/seance.webp" alt="Écran de séance avec les séries, les charges et les répétitions" width="540" height="1169" loading="lazy"></div><figcaption><b>Une séance guidée</b><span>Séries, charges, repos : tu notes en deux touches.</span></figcaption></figure>
+      <figure class="ecran"><div class="tel"><img src="img/app/fiche.webp" alt="Fiche d’exercice du développé couché avec les muscles travaillés" width="540" height="1169" loading="lazy"></div><figcaption><b>Chaque exercice expliqué</b><span>Les muscles travaillés, les gestes clés et les erreurs à éviter.</span></figcaption></figure>
+      <figure class="ecran"><div class="tel"><img src="img/app/duel.webp" alt="Écran du duel de la semaine avec le score détaillé" width="540" height="1169" loading="lazy"></div><figcaption><b>Le duel de la semaine</b><span>Contre un ami, ou contre ton Ombre si tu joues seul.</span></figcaption></figure>
+      <figure class="ecran"><div class="tel"><img src="img/app/trophees.webp" alt="Mur des trophées" width="540" height="1169" loading="lazy"></div><figcaption><b>Tes trophées</b><span>Gym rat, Cardio addict, Recordwoman… un trophée gagné ne se perd jamais.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -277,6 +332,7 @@ var LINKS={ios:'',android:''};
     var a=LV[f],b=LV[f+1]||a+1;$('barre').style.width=(f==4?100:Math.round((lvl-a)/(b-a)*100))+'%';
     $('creaImg').src='img/c/'+k+f+'.webp';$('creaImg').alt=NOM[k]+', forme '+(f+1);
     $('seance').textContent=f==4?'Recommencer':'Valider une séance';
+    $('dojo').classList.toggle('cache',f>=2);if(f>=2)$('creaImg').alt=NOM[k]+', forme '+(f+1)+' : à découvrir dans le jeu';
   }
   // précharge les 5 formes pour que l'évolution soit nette
   function pre(){for(var i=0;i<5;i++){var im=new Image();im.src='img/c/'+k+i+'.webp'}}
@@ -285,7 +341,7 @@ var LINKS={ios:'',android:''};
     var f0=forme();lvl=Math.min(27,lvl+3);
     var f1=forme();draw();
     var c=$('crea');
-    if(f1>f0){$('msg').textContent=f1==4?'Forme finale atteinte.':'Évolution ! Forme '+(f1+1)+'.';
+    if(f1>f0){$('msg').textContent=f1>=2?(f1==4?'Forme finale… mystère. Tu la verras dans le jeu.':'Forme '+(f1+1)+' débloquée. À découvrir dans le jeu.'):'Évolution ! Forme '+(f1+1)+'.';
       if(!reduce){c.classList.remove('evo');void c.offsetWidth;c.classList.add('evo');$('flash').classList.remove('on');void $('flash').offsetWidth;$('flash').classList.add('on')}}
     else{$('msg').textContent='+1 séance. Prochaine évolution au niveau '+LV[f1+1]+'.';
       if(!reduce){c.classList.add('boost');setTimeout(function(){c.classList.remove('boost')},180)}}
@@ -297,6 +353,18 @@ var LINKS={ios:'',android:''};
     });
   });
   pre();draw();
+
+  /* vidéo : son à la demande */
+  var v=$('vid'),son=$('son');
+  son.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}son.setAttribute('aria-pressed',!v.muted);son.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son');$('sonOnde').setAttribute('d',v.muted?'M16 9l5 6M21 9l-5 6':'M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13')});
+  if(reduce){v.removeAttribute('autoplay');v.pause()}
+
+  /* visite : flèches sur ordinateur */
+  var vis=$('visite');
+  function step(d){var e=vis.querySelector('.ecran');vis.scrollBy({left:d*(e.offsetWidth+18),behavior:reduce?'auto':'smooth'})}
+  function etat(){$('prev').disabled=vis.scrollLeft<8;$('next').disabled=vis.scrollLeft+vis.clientWidth>vis.scrollWidth-8}
+  $('prev').addEventListener('click',function(){step(-1)});$('next').addEventListener('click',function(){step(1)});
+  vis.addEventListener('scroll',etat,{passive:true});etat();
 })();
 </script>
 </body>
