@@ -59,6 +59,16 @@ header a.mini{font-weight:700;font-size:15px;text-decoration:none;color:var(--la
 .btn[aria-disabled=true]{cursor:default}
 .btn svg{width:20px;height:20px;flex:none}
 .soon{color:var(--brume);font-size:14px;margin-top:12px}
+.attente{margin-top:22px;max-width:460px}
+.attente label{display:block;font-weight:700;margin-bottom:8px}
+.champ{display:flex;gap:8px;background:#ffffff0d;border-radius:999px;padding:6px;box-shadow:inset 0 0 0 1px #ffffff22}
+.champ input{flex:1;min-width:0;background:transparent;border:0;color:var(--papier);font:500 16px Rubik,sans-serif;padding:0 14px;outline:none}
+.champ input::placeholder{color:#9a8fc0}
+.champ:focus-within{box-shadow:inset 0 0 0 2px var(--chrome)}
+.champ .btn{min-height:44px;padding:0 18px}
+.retour{min-height:22px;font-size:14px;margin-top:8px;color:var(--chrome)}
+.retour.err{color:#ff9c7a}
+.final .attente{margin:22px auto 0;text-align:left}
 
 .dojo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:640px;
   background:#120a2a center/cover;box-shadow:0 30px 80px -30px #000c, inset 0 0 0 1px #ffffff14;isolation:isolate}
@@ -184,6 +194,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
           <span>Android · bêta le 12 janvier</span></a>
       </div>
       <p class="soon">Gratuit. Sortie sur l’App Store et Google Play fin janvier 2027.</p>
+      <form class="attente" data-src="hero" novalidate>
+        <label for="mail1">Préviens-moi le jour de la bêta</label>
+        <div class="champ"><input id="mail1" type="email" name="email" placeholder="ton.email@exemple.fr" autocomplete="email" inputmode="email" required><button class="btn or" type="submit">M’inscrire</button></div>
+        <p class="retour" aria-live="polite"></p>
+      </form>
     </div>
 
     <div class="dojo" id="dojo" aria-label="Démo : fais évoluer une créature">
@@ -284,6 +299,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
       <li><b>Gratuit</b>Le jeu entier est gratuit. Une option Pro viendra plus tard, pour un suivi plus poussé.</li>
       <li><b>iPhone et Android</b>Bêta le 12 janvier, sortie sur les deux stores fin janvier 2027.</li>
       <li><b>Tes données restent à toi</b>Aucune donnée de santé n’est vendue ni utilisée pour de la pub. Tu peux supprimer ton compte depuis l’appli.</li>
+      <li><b>Ton e-mail</b>Laissé pour la bêta, il sert uniquement à te prévenir, puis il est effacé. <a href="legal.html#confidentialite">En savoir plus</a></li>
       <li><b>Une question ?</b><a href="mailto:contact@gymonsters.app">contact@gymonsters.app</a></li>
     </ul>
   </div>
@@ -296,6 +312,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
       <a class="btn or store" data-os="ios" aria-disabled="true"><span>iPhone · bêta le 12 janvier</span></a>
       <a class="btn ghost store" data-os="android" aria-disabled="true"><span>Android · bêta le 12 janvier</span></a>
     </div>
+    <form class="attente" data-src="bas" novalidate>
+        <label for="mail2">Préviens-moi le jour de la bêta</label>
+        <div class="champ"><input id="mail2" type="email" name="email" placeholder="ton.email@exemple.fr" autocomplete="email" inputmode="email" required><button class="btn or" type="submit">M’inscrire</button></div>
+        <p class="retour" aria-live="polite"></p>
+      </form>
   </div>
 </section>
 </main>
@@ -365,7 +386,28 @@ var LINKS={ios:'',android:''};
   function etat(){$('prev').disabled=vis.scrollLeft<8;$('next').disabled=vis.scrollLeft+vis.clientWidth>vis.scrollWidth-8}
   $('prev').addEventListener('click',function(){step(-1)});$('next').addEventListener('click',function(){step(1)});
   vis.addEventListener('scroll',etat,{passive:true});etat();
+  /* liste d'attente : envoi direct dans la base (lecture impossible depuis le site) */
+  var SBU='https://gaiclzklhbkxpjgduoxw.supabase.co',SBK='sb_publishable_qFwyTCnZDOAdvEJH6di1uw_9O3esvUe';
+  var q=new URLSearchParams(location.search),src=(q.get('src')||'').slice(0,20)||(function(){try{return document.referrer?new URL(document.referrer).hostname.replace(/^www\./,'').slice(0,20):''}catch(e){return ''}})();
+  var os=/Android/i.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/i.test(navigator.userAgent)?'ios':'autre';
+  document.querySelectorAll('form.attente').forEach(function(f){
+    var inp=f.querySelector('input'),out=f.querySelector('.retour'),bt=f.querySelector('button');
+    try{if(localStorage.getItem('gm_wait')){out.textContent='C’est noté : tu seras prévenu le 12 janvier.'}}catch(e){}
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();out.classList.remove('err');
+      var m=inp.value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){out.classList.add('err');out.textContent='Il manque quelque chose dans ton e-mail.';inp.focus();return}
+      bt.disabled=true;out.textContent='Inscription…';
+      fetch(SBU+'/rest/v1/waitlist',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({email:m,os:os,src:(src||f.dataset.src).slice(0,40)})})
+      .then(function(r){if(!r.ok&&r.status!==409)throw new Error(r.status);
+        out.textContent='C’est noté. Tu recevras le lien de la bêta le 12 janvier.';inp.value='';try{localStorage.setItem('gm_wait','1')}catch(e){}})
+      .catch(function(){out.classList.add('err');out.textContent='L’inscription n’est pas passée. Réessaie, ou écris-nous via la page légale.'})
+      .then(function(){bt.disabled=false});
+    });
+  });
 })();
 </script>
+<!-- Cloudflare Web Analytics (sans cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "295e65d2a22a467ea06dda62282a26dd"}'></script>
 </body>
 </html>
